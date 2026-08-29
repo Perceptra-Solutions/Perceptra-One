@@ -1,0 +1,15 @@
+[Unit]
+Description=EPI Monitoring Camera Client
+After=NetworkManager.service
+Wants=NetworkManager.service
+
+[Service]
+Type=simple
+User=pi
+WorkingDirectory=/home/pi/hardware_client
+ExecStart=/usr/bin/python3 /home/pi/hardware_client/main.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
